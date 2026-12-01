@@ -129,8 +129,8 @@ public class OpdBrowser extends ModalJFrame implements OpdEdit.SurgeryListener, 
 	private JComboBox<Disease> jDiseaseBox;
 	private JComboBox jWardBox;
 	private JPanel sexPanel;
-	private Integer ageTo = 0;
-	private Integer ageFrom = 0;
+	private Integer ageTo = -1;
+	private Integer ageFrom = -1;
 	private DiseaseType allDiseaseType = new DiseaseType(
 			MessageBundle.getMessage("angal.common.alldiseasetypes.txt"),
 			MessageBundle.getMessage("angal.common.alldiseasetypes.txt"));
@@ -890,10 +890,10 @@ public class OpdBrowser extends ModalJFrame implements OpdEdit.SurgeryListener, 
 			patientCodeFilter.setText("");
 		}
 		resetDates();
-		jAgeFromTextField.setText("0");
-		ageFrom = 0;
-		jAgeToTextField.setText("0");
-		ageTo = 0;
+		jAgeFromTextField.setText("");
+		ageFrom = -1;
+		jAgeToTextField.setText("");
+		ageTo = -1;
 		radioAllGender.setSelected(true);
 		radioAllPatiens.setSelected(true);
 		radioAllPatients.setSelected(true);
@@ -910,7 +910,7 @@ public class OpdBrowser extends ModalJFrame implements OpdEdit.SurgeryListener, 
 			MessageDialog.error(this, "angal.opd.datefrommustbebefordateto.msg");
 			return false;
 		}
-		if (ageFrom > ageTo) {
+		if (ageFrom >= 0 && ageTo >= 0 && ageFrom > ageTo) {
 			MessageDialog.error(this, "angal.opd.agefrommustbelowerthanageto.msg");
 			jAgeFromTextField.setText(ageTo.toString());
 			ageFrom = ageTo;
@@ -1241,8 +1241,8 @@ public class OpdBrowser extends ModalJFrame implements OpdEdit.SurgeryListener, 
 	private VoLimitedTextField getJAgeFromTextField() {
 		if (jAgeFromTextField == null) {
 			jAgeFromTextField = new VoLimitedTextField(3, 3);
-			jAgeFromTextField.setText("0");
-			ageFrom = 0;
+			jAgeFromTextField.setText("");
+			ageFrom = -1;
 			jAgeFromTextField.addFocusListener(new FocusListener() {
 
 				@Override
@@ -1251,10 +1251,12 @@ public class OpdBrowser extends ModalJFrame implements OpdEdit.SurgeryListener, 
 						ageFrom = Integer.parseInt(jAgeFromTextField.getText());
 						if (ageFrom < 0 || ageFrom > 200) {
 							jAgeFromTextField.setText("");
+							ageFrom = -1;
 							MessageDialog.error(OpdBrowser.this, "angal.opd.insertavalidage.msg");
 						}
 					} catch (NumberFormatException ex) {
 						jAgeFromTextField.setText("");
+						ageFrom = -1;
 					}
 				}
 
@@ -1289,8 +1291,8 @@ public class OpdBrowser extends ModalJFrame implements OpdEdit.SurgeryListener, 
 	private VoLimitedTextField getJAgeToTextField() {
 		if (jAgeToTextField == null) {
 			jAgeToTextField = new VoLimitedTextField(3, 3);
-			jAgeToTextField.setText("0");
-			ageTo = 0;
+			jAgeToTextField.setText("");
+			ageTo = -1;
 			jAgeToTextField.addFocusListener(new FocusListener() {
 
 				@Override
@@ -1299,10 +1301,12 @@ public class OpdBrowser extends ModalJFrame implements OpdEdit.SurgeryListener, 
 						ageTo = Integer.parseInt(jAgeToTextField.getText());
 						if (ageTo < 0 || ageTo > 200) {
 							jAgeToTextField.setText("");
+							ageTo = -1;
 							MessageDialog.error(OpdBrowser.this, "angal.opd.insertavalidage.msg");
 						}
 					} catch (NumberFormatException ex) {
 						jAgeToTextField.setText("");
+						ageTo = -1;
 					}
 				}
 
@@ -1488,7 +1492,7 @@ public class OpdBrowser extends ModalJFrame implements OpdEdit.SurgeryListener, 
 					return;
 				}
 
-				if (ageFrom > ageTo) {
+				if (ageFrom >= 0 && ageTo >= 0 && ageFrom > ageTo) {
 					MessageDialog.error(this, "angal.opd.agefrommustbelowerthanageto.msg");
 					jAgeFromTextField.setText(ageTo.toString());
 					ageFrom = ageTo;

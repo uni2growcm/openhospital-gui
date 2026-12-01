@@ -67,9 +67,7 @@ public class DiseaseBrowser extends ModalJFrame implements DiseaseListener {
 
 	@Override
 	public void diseaseInserted(AWTEvent e) {
-		pDisease.add(0, disease);
-		((DiseaseBrowserModel) table.getModel()).fireTableDataChanged();
-		//table.updateUI();
+		filterDiseases(searchField.getText());
 		if (table.getRowCount() > 0) {
 			table.setRowSelectionInterval(0, 0);
 		}
@@ -77,10 +75,9 @@ public class DiseaseBrowser extends ModalJFrame implements DiseaseListener {
 
 	@Override
 	public void diseaseUpdated(AWTEvent e) {
-		pDisease.set(selectedrow, disease);
-		((DiseaseBrowserModel) table.getModel()).fireTableDataChanged();
+		filterDiseases(searchField.getText());
 		table.updateUI();
-		if (table.getRowCount() > 0 && selectedrow > -1) {
+		if (table.getRowCount() > 0 && selectedrow > -1 && selectedrow < table.getRowCount()) {
 			table.setRowSelectionInterval(selectedrow, selectedrow);
 		}
 
@@ -89,6 +86,7 @@ public class DiseaseBrowser extends ModalJFrame implements DiseaseListener {
 	private int selectedrow;
 	private JComboBox<DiseaseType> pbox;
 	private JTextField searchField;
+	private JComboBox<String> activeFilterCombo;
 	private List<Disease> pDisease;
 	private String[] pColumns = {
 			MessageBundle.getMessage("angal.common.code.txt").toUpperCase(),
@@ -136,6 +134,18 @@ public class DiseaseBrowser extends ModalJFrame implements DiseaseListener {
 
 		topPanel.add(Box.createHorizontalStrut(20));
 
+		JLabel activeFilterLabel = new JLabel(MessageBundle.getMessage("angal.disease.activefilter.label") + ": ");
+		topPanel.add(activeFilterLabel);
+		activeFilterCombo = new JComboBox<>(new String[] {
+				MessageBundle.getMessage("angal.common.all.txt"),
+				MessageBundle.getMessage("angal.disease.activeonly.txt"),
+				MessageBundle.getMessage("angal.disease.deletedonly.txt")
+		});
+		activeFilterCombo.addActionListener(actionEvent -> filterDiseases(searchField.getText()));
+		topPanel.add(activeFilterCombo);
+
+		topPanel.add(Box.createHorizontalStrut(20));
+
 		JLabel typeLabel = new JLabel(MessageBundle.getMessage("angal.disease.selecttype"));
 		topPanel.add(typeLabel);
 
@@ -170,6 +180,7 @@ public class DiseaseBrowser extends ModalJFrame implements DiseaseListener {
 		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
 		add(new JScrollPane(table), BorderLayout.CENTER);
+		filterDiseases("");
 
 		JPanel buttonPanel = new JPanel();
 
@@ -210,9 +221,6 @@ public class DiseaseBrowser extends ModalJFrame implements DiseaseListener {
 				try {
 					if (answer == JOptionPane.YES_OPTION) {
 						diseaseBrowserManager.deleteDisease(disease);
-						disease.setIpdInInclude(false);
-						disease.setIpdOutInclude(false);
-						disease.setOpdInclude(false);
 						diseaseUpdated(null);
 					}
 				} catch (OHServiceException ohServiceException) {
@@ -301,9 +309,9 @@ public class DiseaseBrowser extends ModalJFrame implements DiseaseListener {
 				boolean hasFocus, int row, int column) {
 			Component cell = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
 			cell.setForeground(Color.BLACK);
-			if (!((Disease) table.getValueAt(row, -1)).getIpdInInclude() &&
-					!((Disease) table.getValueAt(row, -1)).getIpdOutInclude() &&
-					!((Disease) table.getValueAt(row, -1)).getOpdInclude()) {
+			Disease disease = (Disease) table.getValueAt(row, -1);
+			if (disease.getActive() == 0 ||
+					(!disease.getIpdInInclude() && !disease.getIpdOutInclude() && !disease.getOpdInclude())) {
 				cell.setForeground(Color.GRAY);
 			}
 			return cell;
@@ -317,10 +325,12 @@ public class DiseaseBrowser extends ModalJFrame implements DiseaseListener {
 		List<Disease> filteredList;
 
 		try {
-			if (currentTypeCode.isEmpty() || currentTypeCode.equals(ALL_DISEASETYPES.getCode())) {
-				filteredList = diseaseBrowserManager.getDiseaseAll();
-			} else {
-				filteredList = diseaseBrowserManager.getDisease(currentTypeCode);
+			filteredList = diseaseBrowserManager.getDiseaseAll();
+
+			if (!currentTypeCode.isEmpty() && !currentTypeCode.equals(ALL_DISEASETYPES.getCode())) {
+				filteredList = filteredList.stream()
+						.filter(d -> d.getType() != null && currentTypeCode.equals(d.getType().getCode()))
+						.collect(java.util.stream.Collectors.toList());
 			}
 
 			if (!searchLower.isEmpty()) {
@@ -328,6 +338,19 @@ public class DiseaseBrowser extends ModalJFrame implements DiseaseListener {
 						.filter(d -> d.getCode().toLowerCase().contains(searchLower) ||
 								d.getDescription().toLowerCase().contains(searchLower))
 						.collect(java.util.stream.Collectors.toList());
+			}
+
+			if (activeFilterCombo != null) {
+				int activeFilter = activeFilterCombo.getSelectedIndex();
+				if (activeFilter == 1) {
+					filteredList = filteredList.stream()
+							.filter(d -> d.getActive() == 1)
+							.collect(java.util.stream.Collectors.toList());
+				} else if (activeFilter == 2) {
+					filteredList = filteredList.stream()
+							.filter(d -> d.getActive() == 0)
+							.collect(java.util.stream.Collectors.toList());
+				}
 			}
 
 			pDisease = filteredList;

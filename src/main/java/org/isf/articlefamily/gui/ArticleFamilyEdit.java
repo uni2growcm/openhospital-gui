@@ -230,6 +230,16 @@ public class ArticleFamilyEdit extends ModalJFrame {
                 }
             }
 
+            Integer excludeId = articleFamily == null || articleFamily.getId() == 0 ? null : articleFamily.getId();
+            if (!manager.isDescriptionUnique(description, excludeId)) {
+                MessageDialog.error(
+                        this,
+                        MessageBundle.getMessage("angal.common.descriptionalreadyinuse.msg")
+                );
+                descriptionField.requestFocus();
+                return;
+            }
+
             articleFamily.setCode(code);
             articleFamily.setDescription(description);
 

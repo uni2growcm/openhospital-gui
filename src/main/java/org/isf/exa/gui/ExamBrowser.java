@@ -113,7 +113,7 @@ public class ExamBrowser extends ModalJFrame implements ExamListener {
 
 			JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 5));
 
-			JLabel searchLabel = new JLabel(MessageBundle.getMessage("angal.common.search.txt") + ": ");
+			JLabel searchLabel = new JLabel(MessageBundle.getMessage("angal.common.searchbycodeordescription.txt") + ": ");
 			topPanel.add(searchLabel);
 
 			searchField = new JTextField(20);
