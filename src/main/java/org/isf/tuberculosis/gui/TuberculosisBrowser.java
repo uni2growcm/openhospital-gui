@@ -30,6 +30,7 @@ import java.awt.GraphicsEnvironment;
 import java.awt.GridLayout;
 import java.awt.Rectangle;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.Serial;
@@ -56,8 +57,10 @@ import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.ToolTipManager;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 import org.isf.examination.gui.PatientExaminationEdit;
@@ -476,7 +479,26 @@ public class TuberculosisBrowser extends ModalJFrame {
 
         panel.add(filterPanel, BorderLayout.WEST);
 
-        visitTable = new JTable(new VisitTableModel());
+        visitTable = new JTable(new VisitTableModel()) {
+            @Override
+            public String getToolTipText(MouseEvent e) {
+                int row = rowAtPoint(e.getPoint());
+                int col = columnAtPoint(e.getPoint());
+                if (row > -1 && col > -1) {
+                    int modelCol = convertColumnIndexToModel(col);
+                    if (modelCol == 3) {
+                        int modelRow = convertRowIndexToModel(row);
+                        if (modelRow >= 0 && modelRow < visitList.size()) {
+                            TuberculosisVisit visit = visitList.get(modelRow);
+                            if (visit != null && visit.getNotes() != null && !visit.getNotes().trim().isEmpty()) {
+                                return formatTooltip(visit.getNotes());
+                            }
+                        }
+                    }
+                }
+                return super.getToolTipText(e);
+            }
+        };
         visitTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         visitTable.getSelectionModel().addListSelectionListener(e -> {
@@ -489,10 +511,44 @@ public class TuberculosisBrowser extends ModalJFrame {
             visitTable.getColumnModel().getColumn(i).setPreferredWidth(visitColumnWidths[i]);
         }
 
+        visitTable.getColumnModel().getColumn(3).setCellRenderer(new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+                JLabel c = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                int modelRow = table.convertRowIndexToModel(row);
+                if (modelRow >= 0 && modelRow < visitList.size()) {
+                    TuberculosisVisit visit = visitList.get(modelRow);
+                    if (visit != null && visit.getNotes() != null && !visit.getNotes().trim().isEmpty()) {
+                        c.setToolTipText(formatTooltip(visit.getNotes()));
+                    } else {
+                        c.setToolTipText(null);
+                    }
+                } else {
+                    c.setToolTipText(null);
+                }
+                return c;
+            }
+        });
+        ToolTipManager.sharedInstance().registerComponent(visitTable);
+
         JScrollPane visitScrollPane = new JScrollPane(visitTable);
         visitScrollPane.setPreferredSize(new Dimension(600, 200));
         panel.add(visitScrollPane, BorderLayout.CENTER);
         return panel;
+    }
+
+    private String formatTooltip(String notes) {
+        if (notes == null || notes.trim().isEmpty()) {
+            return null;
+        }
+        String sanitized = notes.trim()
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\r\n", "<br>")
+                .replace("\n", "<br>")
+                .replace("\r", "<br>");
+        return "<html><div style=\"width: 350px;\">" + sanitized + "</div></html>";
     }
 
     private JPanel getContactListPanel() {
@@ -1222,11 +1278,7 @@ public class TuberculosisBrowser extends ModalJFrame {
             } else if (c == 2) {
                 return visit.getAdherence() != null ? visit.getAdherence().toString() : "";
             } else if (c == 3) {
-                String notes = visit.getNotes();
-                if (notes != null && notes.length() > 50) {
-                    notes = notes.substring(0, 50) + "...";
-                }
-                return notes != null ? notes : "";
+                return visit.getNotes() != null ? visit.getNotes() : "";
             }
             return null;
         }

@@ -105,7 +105,7 @@ public class ArticleFamilyBrowser extends ModalJFrame {
             }
         });
 
-        searchPanel.add(new JLabel(MessageBundle.getMessage("angal.common.search.txt")));
+        searchPanel.add(new JLabel(MessageBundle.getMessage("angal.common.searchbycodeordescription.txt")));
         searchPanel.add(searchField);
         add(searchPanel, BorderLayout.NORTH);
 

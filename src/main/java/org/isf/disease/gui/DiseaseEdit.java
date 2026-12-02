@@ -112,6 +112,7 @@ public class DiseaseEdit extends JDialog {
 	private JCheckBox includeOpdCheckBox;
 	private JCheckBox includeIpdInCheckBox;
 	private JCheckBox includeIpdOutCheckBox;
+	private JCheckBox deletedCheckBox;
 
 	private DiseaseTypeBrowserManager diseaseTypeBrowserManager = Context.getApplicationContext().getBean(DiseaseTypeBrowserManager.class);
 	private DiseaseBrowserManager diseaseBrowserManager = Context.getApplicationContext().getBean(DiseaseBrowserManager.class);
@@ -269,6 +270,9 @@ public class DiseaseEdit extends JDialog {
 				disease.setOpdInclude(includeOpdCheckBox.isSelected());
 				disease.setIpdInInclude(includeIpdInCheckBox.isSelected());
 				disease.setIpdOutInclude(includeIpdOutCheckBox.isSelected());
+				if (deletedCheckBox != null) {
+					disease.setActive(deletedCheckBox.isSelected() ? 0 : 1);
+				}
 
 				boolean result = false;
 				Disease savedDisease;
@@ -358,6 +362,9 @@ public class DiseaseEdit extends JDialog {
 				if (disease.getIpdOutInclude()) {
 					includeIpdOutCheckBox.setSelected(true);
 				}
+				deletedCheckBox = new JCheckBox(MessageBundle.getMessage("angal.common.deleted.label"));
+				deletedCheckBox.setSelected(disease.getActive() == 0);
+				jNewPatientPanel.add(deletedCheckBox);
 			}
 		}
 		return jNewPatientPanel;

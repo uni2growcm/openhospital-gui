@@ -304,14 +304,14 @@ public class TuberculosisTreatmentEdit extends JDialog
     }
 
     private void searchPatient(String searchText) {
-        SelectPatient sp = new SelectPatient(this, searchText, true, true);
+        SelectPatient sp = new SelectPatient(this, searchText, true, false);
         sp.addSelectionListener(this);
         sp.setVisible(true);
     }
 
     private void openPatientSearch() {
         String searchText = patientSearchField.getText();
-        SelectPatient sp = new SelectPatient(this, searchText, true, true);
+        SelectPatient sp = new SelectPatient(this, searchText, true, false);
         sp.addSelectionListener(this);
         sp.setVisible(true);
     }

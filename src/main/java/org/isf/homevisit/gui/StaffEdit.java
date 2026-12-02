@@ -205,6 +205,13 @@ public class StaffEdit extends ModalJFrame {
 
         try {
             boolean isNew = (staff == null || staff.getCode() == null || staff.getCode() == 0);
+            Integer excludeCode = isNew ? null : staff.getCode();
+
+            if (!phone.isEmpty() && !manager.isPhoneUnique(phone, excludeCode)) {
+                MessageDialog.error(this, MessageBundle.getMessage("angal.staff.validation.phone.exists.msg"));
+                phoneField.requestFocus();
+                return;
+            }
 
             if (isNew) {
                 staff = new Staff();
