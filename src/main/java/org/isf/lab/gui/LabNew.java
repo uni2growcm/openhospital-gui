@@ -123,7 +123,8 @@ public class LabNew extends ModalJFrame implements SelectionListener {
 		jTextFieldPatient.setEditable(false);
 		jButtonPickPatient.setText(MessageBundle.getMessage("angal.labnew.changepatient"));
 		jButtonPickPatient.setToolTipText(MessageBundle.getMessage("angal.labnew.tooltip.changethepatientassociatedwiththisexams")); //$NON-NLS-1$
-		jButtonTrashPatient.setEnabled(true);
+		jButtonPickPatient.setEnabled(!lockPatient);
+		jButtonTrashPatient.setEnabled(!lockPatient);
 		String inOut = getIsAdmitted();
 		if (inOut.equalsIgnoreCase("O")) {
 			jRadioButtonOPD.setSelected(true);
@@ -182,6 +183,7 @@ public class LabNew extends ModalJFrame implements SelectionListener {
 
 	private Patient patientSelected;
 	private Laboratory selectedLab;
+	private boolean lockPatient;
 
 	// Admission
 	private AdmissionBrowserManager admissionBrowserManager = Context.getApplicationContext().getBean(AdmissionBrowserManager.class);
@@ -220,6 +222,11 @@ public class LabNew extends ModalJFrame implements SelectionListener {
 	}
 
 	public LabNew(JFrame owner, Patient patient) {
+		this(owner, patient, false);
+	}
+
+	public LabNew(JFrame owner, Patient patient, boolean lockPatient) {
+		this.lockPatient = lockPatient;
 		patientSelected = patient;
 
 		try {
@@ -614,6 +621,9 @@ public class LabNew extends ModalJFrame implements SelectionListener {
 			jButtonTrashPatient.setIcon(new ImageIcon("rsc/icons/remove_patient_button.png")); //$NON-NLS-1$
 			jButtonTrashPatient.setToolTipText(MessageBundle.getMessage("angal.labnew.tooltip.removepatientassociationwiththisexam")); //$NON-NLS-1$
 			jButtonTrashPatient.addActionListener(actionEvent -> {
+				if (lockPatient) {
+					return;
+				}
 
 				patientSelected = null;
 				// INTERFACE
@@ -634,7 +644,11 @@ public class LabNew extends ModalJFrame implements SelectionListener {
 			jButtonPickPatient.setMnemonic(MessageBundle.getMnemonic("angal.labnew.findpatient.btn.key"));
 			jButtonPickPatient.setIcon(new ImageIcon("rsc/icons/pick_patient_button.png")); //$NON-NLS-1$
 			jButtonPickPatient.setToolTipText(MessageBundle.getMessage("angal.labnew.tooltip.associateapatientwiththisexam")); //$NON-NLS-1$
+			jButtonPickPatient.setEnabled(!lockPatient);
             jButtonPickPatient.addActionListener(actionEvent -> {
+                if (lockPatient) {
+                    return;
+                }
 
                 SelectPatient sp = new SelectPatient(this, patientSelected);
                 sp.addSelectionListener(this);
@@ -652,7 +666,12 @@ public class LabNew extends ModalJFrame implements SelectionListener {
 			jTextFieldPatient = new JTextField();
 			jTextFieldPatient.setText(""); //$NON-NLS-1$
 			jTextFieldPatient.setPreferredSize(PATIENT_DIMENSION);
+			jTextFieldPatient.setEditable(!lockPatient);
             jTextFieldPatient.addActionListener(actionEvent -> {
+                if (lockPatient) {
+                    return;
+                }
+
                 SelectPatient selectPatient = new SelectPatient(
                         (JFrame) SwingUtilities.getWindowAncestor(jTextFieldPatient),
                         jTextFieldPatient.getText()
@@ -666,7 +685,7 @@ public class LabNew extends ModalJFrame implements SelectionListener {
                     jTextFieldPatient.setText(patientSelected.getName());
                     patientSelected(patientSelected);
                     if (jButtonTrashPatient != null) {
-                        jButtonTrashPatient.setEnabled(true);
+                        jButtonTrashPatient.setEnabled(!lockPatient);
                     }
                 }
 

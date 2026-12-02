@@ -214,6 +214,7 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 
 	private JPanel jPanelPatient;
 
+	private JLabel jPatientCodeLabel;
 	private VoLimitedTextField jFieldFirstName;
 	private VoLimitedTextField jFieldSecondName;
 	private VoLimitedTextField jFieldAddress;
@@ -377,7 +378,10 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 		jFieldSecondName.setText(p.getSecondName());
 		jFieldNextKin.setText(p.getNextKin());
 		jPatientNote.setText(opdPatient.getNote());
-		setMyMatteBorder(jPanelPatient, MessageBundle.formatMessage("angal.opd.patientcode.fmt.msg", opdPatient.getCode()));
+		if (jPatientCodeLabel != null) {
+			jPatientCodeLabel.setText(MessageBundle.getMessage("angal.common.code.txt") + " : " + opdPatient.getCode());
+		}
+		setMyMatteBorder(jPanelPatient, MessageBundle.getMessage("angal.common.patient.txt"));
 		if (p.getSex() == 'M') {
 			radiom.setSelected(true);
 		} else if (p.getSex() == 'F') {
@@ -399,6 +403,9 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 		jFieldSecondName.setText("");
 		jFieldNextKin.setText("");
 		jPatientNote.setText("");
+		if (jPatientCodeLabel != null) {
+			jPatientCodeLabel.setText(" ");
+		}
 		setMyMatteBorder(jPanelPatient, MessageBundle.getMessage("angal.common.patient.txt"));
 		radiom.setSelected(true);
 		opdPatient = null;
@@ -639,43 +646,23 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 			gblPanelData.columnWeights = new double[] { 0.0, 0.1, 0.0, 1.0, 0.0 };
 			jPanelData.setLayout(gblPanelData);
 
+			JPanel topRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 0));
 			JLabel jLabelDate = new JLabel(MessageBundle.getMessage("angal.opd.attendancedate.txt"));
-			GridBagConstraints gbcLabelDate = new GridBagConstraints();
-			gbcLabelDate.fill = GridBagConstraints.VERTICAL;
-			gbcLabelDate.anchor = GridBagConstraints.WEST;
-			gbcLabelDate.insets = new Insets(5, 5, 5, 5);
-			gbcLabelDate.gridx = 0;
-			gbcLabelDate.gridy = 0;
-			jPanelData.add(jLabelDate, gbcLabelDate);
-			GridBagConstraints gbcDateFieldCal = new GridBagConstraints();
-			gbcDateFieldCal.weightx = 0.5;
-			gbcDateFieldCal.fill = GridBagConstraints.HORIZONTAL;
-			gbcDateFieldCal.insets = new Insets(5, 5, 5, 5);
-			gbcDateFieldCal.gridx = 1;
-			gbcDateFieldCal.gridy = 0;
-			jPanelData.add(getOpdDateFieldCal(), gbcDateFieldCal);
-			GridBagConstraints gbcOpdNumberPanel = new GridBagConstraints();
-			gbcOpdNumberPanel.weightx = 0.5;
-			gbcOpdNumberPanel.gridwidth = 2;
-			gbcOpdNumberPanel.insets = new Insets(5, 5, 5, 5);
-			gbcOpdNumberPanel.gridx = 2;
-			gbcOpdNumberPanel.gridy = 0;
-			jPanelData.add(getJOpdNumberPanel(), gbcOpdNumberPanel);
+			topRow.add(jLabelDate);
+			topRow.add(getOpdDateFieldCal());
+			topRow.add(getJOpdNumberPanel());
 			JLabel jLabelOpdWard = new JLabel(MessageBundle.getMessage("angal.common.ward.txt"));
-			GridBagConstraints gbcLabelOpdWard = new GridBagConstraints();
-			gbcLabelOpdWard.insets = new Insets(0, 0, 5, 0);
-			gbcLabelOpdWard.anchor = GridBagConstraints.EAST;
-			gbcLabelOpdWard.gridx = 3;
-			gbcLabelOpdWard.gridy = 0;
-			jPanelData.add(jLabelOpdWard, gbcLabelOpdWard);
-			GridBagConstraints gbcWardPanel = new GridBagConstraints();
-			gbcWardPanel.weightx = 0.5;
-			gbcWardPanel.anchor = GridBagConstraints.WEST;
-			gbcWardPanel.fill = GridBagConstraints.BOTH;
-			gbcWardPanel.insets = new Insets(5, 5, 5, 5);
-			gbcWardPanel.gridx = 4;
-			gbcWardPanel.gridy = 0;
-			jPanelData.add(getWardBox(), gbcWardPanel);
+			topRow.add(jLabelOpdWard);
+			topRow.add(getWardBox());
+
+			GridBagConstraints gbcTopRow = new GridBagConstraints();
+			gbcTopRow.gridx = 0;
+			gbcTopRow.gridy = 0;
+			gbcTopRow.gridwidth = 5;
+			gbcTopRow.weightx = 1.0;
+			gbcTopRow.fill = GridBagConstraints.HORIZONTAL;
+			gbcTopRow.insets = new Insets(5, 5, 5, 5);
+			jPanelData.add(topRow, gbcTopRow);
 			JLabel jPatientLabel = new JLabel(MessageBundle.getMessage("angal.common.patient.txt") + ':');
 			GridBagConstraints gbcPatientLabel = new GridBagConstraints();
 			gbcPatientLabel.fill = GridBagConstraints.VERTICAL;
@@ -1062,7 +1049,7 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 					|| !insert && MainMenu.checkUserGrants("btnopdeditoperation")) {
 				jTabbedPaneOpd.addTab(MessageBundle.getMessage("angal.admission.operation"), getMultiOperationTab());
 			}
-			jTabbedPaneOpd.setPreferredSize(new Dimension(200, 250));
+			jTabbedPaneOpd.setPreferredSize(new Dimension(200, 320));
 		}
 		return jTabbedPaneOpd;
 	}
@@ -1104,18 +1091,27 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 
 			jPanelPatient = new JPanel();
 			GridBagLayout gblPanelPatient = new GridBagLayout();
-			gblPanelPatient.rowHeights = new int[] { 0, 0, 0, 0, 0, 0 };
+			gblPanelPatient.rowHeights = new int[] { 0, 0, 0, 0, 0, 0, 0, 0 };
 			gblPanelPatient.columnWeights = new double[] { 0.0, 1.0, 1.0 };
-			gblPanelPatient.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
+			gblPanelPatient.rowWeights = new double[] { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
 			jPanelPatient.setLayout(gblPanelPatient);
 			setMyMatteBorder(jPanelPatient, MessageBundle.getMessage("angal.common.patient.txt"));
+
+			jPatientCodeLabel = new JLabel(" ");
+			GridBagConstraints gbcPatientCode = new GridBagConstraints();
+			gbcPatientCode.fill = GridBagConstraints.HORIZONTAL;
+			gbcPatientCode.insets = new Insets(5, 5, 5, 5);
+			gbcPatientCode.gridx = 0;
+			gbcPatientCode.gridy = 0;
+			gbcPatientCode.gridwidth = 2;
+			jPanelPatient.add(jPatientCodeLabel, gbcPatientCode);
 
 			JLabel jLabelFirstName = new JLabel(MessageBundle.getMessage("angal.opd.firstname.txt") + '\t');
 			GridBagConstraints gbcLabelFirstName = new GridBagConstraints();
 			gbcLabelFirstName.fill = GridBagConstraints.BOTH;
 			gbcLabelFirstName.insets = new Insets(5, 5, 5, 5);
 			gbcLabelFirstName.gridx = 0;
-			gbcLabelFirstName.gridy = 0;
+			gbcLabelFirstName.gridy = 1;
 			jPanelPatient.add(jLabelFirstName, gbcLabelFirstName);
 			jFieldFirstName = new VoLimitedTextField(50, 20);
 			jFieldFirstName.setEditable(false);
@@ -1124,14 +1120,14 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 			gbcFieldFirstName.insets = new Insets(5, 5, 5, 5);
 			gbcFieldFirstName.fill = GridBagConstraints.BOTH;
 			gbcFieldFirstName.gridx = 1;
-			gbcFieldFirstName.gridy = 0;
+			gbcFieldFirstName.gridy = 1;
 			jPanelPatient.add(jFieldFirstName, gbcFieldFirstName);
 			JLabel jLabelSecondName = new JLabel(MessageBundle.getMessage("angal.opd.secondname.txt") + '\t');
 			GridBagConstraints gbcLabelSecondName = new GridBagConstraints();
 			gbcLabelSecondName.insets = new Insets(5, 5, 5, 5);
 			gbcLabelSecondName.fill = GridBagConstraints.BOTH;
 			gbcLabelSecondName.gridx = 0;
-			gbcLabelSecondName.gridy = 1;
+			gbcLabelSecondName.gridy = 2;
 			jPanelPatient.add(jLabelSecondName, gbcLabelSecondName);
 			jFieldSecondName = new VoLimitedTextField(50, 20);
 			jFieldSecondName.setEditable(false);
@@ -1140,14 +1136,14 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 			gbcFieldSecondName.fill = GridBagConstraints.BOTH;
 			gbcFieldSecondName.insets = new Insets(5, 5, 5, 5);
 			gbcFieldSecondName.gridx = 1;
-			gbcFieldSecondName.gridy = 1;
+			gbcFieldSecondName.gridy = 2;
 			jPanelPatient.add(jFieldSecondName, gbcFieldSecondName);
 			JLabel jLabelAddress = new JLabel(MessageBundle.getMessage("angal.common.address.txt"));
 			GridBagConstraints gbcLabelAddress = new GridBagConstraints();
 			gbcLabelAddress.fill = GridBagConstraints.BOTH;
 			gbcLabelAddress.insets = new Insets(5, 5, 5, 5);
 			gbcLabelAddress.gridx = 0;
-			gbcLabelAddress.gridy = 2;
+			gbcLabelAddress.gridy = 3;
 			jPanelPatient.add(jLabelAddress, gbcLabelAddress);
 			jFieldAddress = new VoLimitedTextField(50, 20);
 			jFieldAddress.setEditable(false);
@@ -1156,14 +1152,14 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 			gbcFieldAddress.fill = GridBagConstraints.BOTH;
 			gbcFieldAddress.insets = new Insets(5, 5, 5, 5);
 			gbcFieldAddress.gridx = 1;
-			gbcFieldAddress.gridy = 2;
+			gbcFieldAddress.gridy = 3;
 			jPanelPatient.add(jFieldAddress, gbcFieldAddress);
 			JLabel jLabelCity = new JLabel(MessageBundle.getMessage("angal.common.city.txt"));
 			GridBagConstraints gbcLabelCity = new GridBagConstraints();
 			gbcLabelCity.fill = GridBagConstraints.BOTH;
 			gbcLabelCity.insets = new Insets(5, 5, 5, 5);
 			gbcLabelCity.gridx = 0;
-			gbcLabelCity.gridy = 3;
+			gbcLabelCity.gridy = 4;
 			jPanelPatient.add(jLabelCity, gbcLabelCity);
 			jFieldCity = new VoLimitedTextField(50, 20);
 			jFieldCity.setEditable(false);
@@ -1172,14 +1168,14 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 			gbcFieldCity.fill = GridBagConstraints.BOTH;
 			gbcFieldCity.insets = new Insets(5, 5, 5, 5);
 			gbcFieldCity.gridx = 1;
-			gbcFieldCity.gridy = 3;
+			gbcFieldCity.gridy = 4;
 			jPanelPatient.add(jFieldCity, gbcFieldCity);
 			JLabel jLabelNextKin = new JLabel(MessageBundle.getMessage("angal.opd.nextofkin.txt"));
 			GridBagConstraints gbcLabelNextKin = new GridBagConstraints();
 			gbcLabelNextKin.fill = GridBagConstraints.BOTH;
 			gbcLabelNextKin.insets = new Insets(5, 5, 5, 5);
 			gbcLabelNextKin.gridx = 0;
-			gbcLabelNextKin.gridy = 4;
+			gbcLabelNextKin.gridy = 5;
 			jPanelPatient.add(jLabelNextKin, gbcLabelNextKin);
 			jFieldNextKin = new VoLimitedTextField(50, 20);
 			jFieldNextKin.setEditable(false);
@@ -1188,14 +1184,14 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 			gbcFieldNextKin.fill = GridBagConstraints.BOTH;
 			gbcFieldNextKin.insets = new Insets(5, 5, 5, 5);
 			gbcFieldNextKin.gridx = 1;
-			gbcFieldNextKin.gridy = 4;
+			gbcFieldNextKin.gridy = 5;
 			jPanelPatient.add(jFieldNextKin, gbcFieldNextKin);
 			JLabel jLabelAge = new JLabel(MessageBundle.getMessage("angal.common.age.txt"));
 			GridBagConstraints gbcLabelAge = new GridBagConstraints();
 			gbcLabelAge.fill = GridBagConstraints.BOTH;
 			gbcLabelAge.insets = new Insets(5, 5, 5, 5);
 			gbcLabelAge.gridx = 0;
-			gbcLabelAge.gridy = 5;
+			gbcLabelAge.gridy = 6;
 			jPanelPatient.add(jLabelAge, gbcLabelAge);
 			jFieldAge = new VoLimitedTextField(50, 20);
 			jFieldAge.setEditable(false);
@@ -1204,14 +1200,14 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 			gbcFieldAge.fill = GridBagConstraints.BOTH;
 			gbcFieldAge.insets = new Insets(5, 5, 5, 5);
 			gbcFieldAge.gridx = 1;
-			gbcFieldAge.gridy = 5;
+			gbcFieldAge.gridy = 6;
 			jPanelPatient.add(jFieldAge, gbcFieldAge);
 			JLabel jLabelSex = new JLabel(MessageBundle.getMessage("angal.common.sex.txt"));
 			GridBagConstraints gbcLabelSex = new GridBagConstraints();
 			gbcLabelSex.fill = GridBagConstraints.HORIZONTAL;
 			gbcLabelSex.insets = new Insets(5, 5, 5, 5);
 			gbcLabelSex.gridx = 0;
-			gbcLabelSex.gridy = 6;
+			gbcLabelSex.gridy = 7;
 			jPanelPatient.add(jLabelSex, gbcLabelSex);
 			radiom = new JRadioButton(MessageBundle.getMessage("angal.common.male.btn"));
 			radiof = new JRadioButton(MessageBundle.getMessage("angal.common.female.btn"));
@@ -1222,14 +1218,14 @@ public class OpdEditExtended extends ModalJFrame implements PatientInsertExtende
 			gbcPanelSex.insets = new Insets(5, 5, 5, 5);
 			gbcPanelSex.fill = GridBagConstraints.HORIZONTAL;
 			gbcPanelSex.gridx = 1;
-			gbcPanelSex.gridy = 6;
+			gbcPanelSex.gridy = 7;
 			jPanelPatient.add(jPanelSex, gbcPanelSex);
 			GridBagConstraints gbcPatientNote = new GridBagConstraints();
 			gbcPatientNote.fill = GridBagConstraints.BOTH;
 			gbcPatientNote.insets = new Insets(5, 5, 5, 5);
 			gbcPatientNote.gridx = 2;
 			gbcPatientNote.gridy = 0;
-			gbcPatientNote.gridheight = 7;
+			gbcPatientNote.gridheight = 8;
 			jPanelPatient.add(getJPatientNote(), gbcPatientNote);
 
 			ButtonGroup group = new ButtonGroup();
