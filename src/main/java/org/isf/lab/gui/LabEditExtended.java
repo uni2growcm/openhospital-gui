@@ -327,7 +327,7 @@ public class LabEditExtended extends ModalJFrame {
 			}
 			// patient (in or out) data
 			JLabel patientLabel = new JLabel(MessageBundle.getMessage("angal.common.searchpatient.txt"));
-			patientLabel.setBounds(LABEL_WIDTH + 20, 100, 120, 20);
+			patientLabel.setBounds(LABEL_WIDTH + 20, 100, 175, 20);
 			inPatientCheckBox = getInPatientCheckBox();
 			inPatientCheckBox.setBounds(5, 100, LABEL_WIDTH, 20);
 			
