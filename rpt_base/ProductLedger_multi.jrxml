@@ -107,6 +107,9 @@ ORDER BY LENGTH(MDSR_CODE) ASC, MDSR_CODE ASC, MDSR_DESC ASC]]>
 				<subreportParameter name="Currency">
 					<subreportParameterExpression><![CDATA[$P{Currency}]]></subreportParameterExpression>
 				</subreportParameter>
+				<subreportParameter name="SHOW_PAGE_NUMBER">
+					<subreportParameterExpression><![CDATA[Boolean.FALSE]]></subreportParameterExpression>
+				</subreportParameter>
 				<subreportParameter name="SUBREPORT_DIR">
 					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -173,6 +176,9 @@ ORDER BY LENGTH(MDSR_CODE) ASC, MDSR_CODE ASC, MDSR_DESC ASC]]>
 				</subreportParameter>
 				<subreportParameter name="Currency">
 					<subreportParameterExpression><![CDATA[$P{Currency}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SHOW_PAGE_NUMBER">
+					<subreportParameterExpression><![CDATA[Boolean.FALSE]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="Date">
 					<subreportParameterExpression><![CDATA[$P{todate}.toLocaleString()]]></subreportParameterExpression>

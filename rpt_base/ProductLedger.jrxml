@@ -49,6 +49,9 @@ $F{ORDERING_FIELD}.equals( "3" ))]]></conditionExpression>
 	<parameter name="HEADER_BUNDLE" class="java.util.ResourceBundle" isForPrompting="false">
 		<defaultValueExpression><![CDATA[java.util.ResourceBundle.getBundle("ReportHeader", $P{REPORT_LOCALE} != null ? $P{REPORT_LOCALE} : java.util.Locale.getDefault())]]></defaultValueExpression>
 	</parameter>
+	<parameter name="SHOW_PAGE_NUMBER" class="java.lang.Boolean" isForPrompting="false">
+		<defaultValueExpression><![CDATA[true]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[SELECT BEGIN_MOV_END.*, 
        h.HOS_NAME as STRUCTURE_NAME, 
@@ -990,6 +993,7 @@ $V{INC_VALUE} : $F{START_VALUE}]]></textFieldExpression>
 	</columnFooter>
 	<pageFooter>
 		<band height="20" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{SHOW_PAGE_NUMBER}]]></printWhenExpression>
 			<line>
 				<reportElement key="footer_line" x="0" y="2" width="782" height="1" uuid="847c5ebd-2ba4-46d7-8f63-f2b77ab4f5b8"/>
 				<graphicElement>

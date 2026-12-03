@@ -827,28 +827,30 @@ public class LabNew extends ModalJFrame implements SelectionListener {
 
 		panel.add(jComboBoxPrescriber);
 
-		JButton addPrescriberButton = new JButton("+");
-		addPrescriberButton.setToolTipText(MessageBundle.getMessage("angal.prescriber.add.tooltip"));
-		addPrescriberButton.addActionListener(actionEvent -> {
-			PrescriberEdit dialog = new PrescriberEdit(this, new Prescriber(), true);
-			dialog.setVisible(true);
-			if (dialog.isSaved() && dialog.getSavedPrescriber() != null) {
-				String name = dialog.getSavedPrescriber().getName();
-				boolean exists = false;
-				for (int i = 0; i < jComboBoxPrescriber.getItemCount(); i++) {
-					if (name.equals(jComboBoxPrescriber.getItemAt(i))) {
-						exists = true;
-						break;
+		if (MainMenu.checkUserGrants("prescriber")) {
+			JButton addPrescriberButton = new JButton("+");
+			addPrescriberButton.setToolTipText(MessageBundle.getMessage("angal.prescriber.add.tooltip"));
+			addPrescriberButton.addActionListener(actionEvent -> {
+				PrescriberEdit dialog = new PrescriberEdit(this, new Prescriber(), true);
+				dialog.setVisible(true);
+				if (dialog.isSaved() && dialog.getSavedPrescriber() != null) {
+					String name = dialog.getSavedPrescriber().getName();
+					boolean exists = false;
+					for (int i = 0; i < jComboBoxPrescriber.getItemCount(); i++) {
+						if (name.equals(jComboBoxPrescriber.getItemAt(i))) {
+							exists = true;
+							break;
+						}
 					}
+					if (!exists) {
+						jComboBoxPrescriber.addItem(name);
+					}
+					jComboBoxPrescriber.setSelectedItem(name);
+					jTextFieldPrescriber.setText(name);
 				}
-				if (!exists) {
-					jComboBoxPrescriber.addItem(name);
-				}
-				jComboBoxPrescriber.setSelectedItem(name);
-				jTextFieldPrescriber.setText(name);
-			}
-		});
-		panel.add(addPrescriberButton);
+			});
+			panel.add(addPrescriberButton);
+		}
 
 		return panel;
 	}

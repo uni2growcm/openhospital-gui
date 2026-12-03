@@ -943,6 +943,11 @@ public class PatientInsertExtended extends JDialog {
 					MessageDialog.error(this, "angal.patient.insertage");
 					return;
 				}
+				if (patient.getAffiliatedPatient() != null && patient.getCode() != null
+						&& patient.getCode().equals(patient.getAffiliatedPatient().getCode())) {
+					MessageDialog.error(this, MessageBundle.getMessage("angal.patient.affiliation.cannotselectsamepatient.msg"));
+					return;
+				}
 				if (insert) {
 					String name = firstName + ' ' + secondName;
 					try {
@@ -3621,21 +3626,13 @@ public class PatientInsertExtended extends JDialog {
 									searchText
 							);
 							selectPatient.addSelectionListener(selectedPatient -> {
-								patient.setAffiliatedPatient(selectedPatient);
-								jAffiliatedPatientTextField.setText(selectedPatient.getName());
-								jAffiliatedPatientTextField.setEditable(false);
-								jAffiliatedPatientTextField.setBackground(
-										UIManager.getColor("TextField.inactiveBackground"));
+								setAffiliatedPatient(selectedPatient);
 							});
 							selectPatient.setVisible(true);
 						} else {
 							SelectPatient selectPatient = new SelectPatient(PatientInsertExtended.this, false, false);
 							selectPatient.addSelectionListener(selectedPatient -> {
-								patient.setAffiliatedPatient(selectedPatient);
-								jAffiliatedPatientTextField.setText(selectedPatient.getName());
-								jAffiliatedPatientTextField.setEditable(false);
-								jAffiliatedPatientTextField.setBackground(
-										UIManager.getColor("TextField.inactiveBackground"));
+								setAffiliatedPatient(selectedPatient);
 							});
 							selectPatient.setVisible(true);
 						}
@@ -3669,6 +3666,22 @@ public class PatientInsertExtended extends JDialog {
 		return jAffiliatedPatientTextField;
 	}
 
+	private void setAffiliatedPatient(Patient selectedPatient) {
+		if (selectedPatient == null) {
+			return;
+		}
+		if (patient.getCode() != null && patient.getCode().equals(selectedPatient.getCode())) {
+			MessageDialog.error(this, MessageBundle.getMessage("angal.patient.affiliation.cannotselectsamepatient.msg"));
+			Patient currentAffiliated = patient.getAffiliatedPatient();
+			jAffiliatedPatientTextField.setText(currentAffiliated != null ? currentAffiliated.getName() : "");
+			return;
+		}
+		patient.setAffiliatedPatient(selectedPatient);
+		jAffiliatedPatientTextField.setText(selectedPatient.getName());
+		jAffiliatedPatientTextField.setEditable(false);
+		jAffiliatedPatientTextField.setBackground(UIManager.getColor("TextField.inactiveBackground"));
+	}
+
 	private JButton getJAffiliatedPatientSearchButton() {
 		if (jAffiliatedPatientSearchButton == null) {
 			String searchText = jAffiliatedPatientTextField.getText().trim();
@@ -3681,11 +3694,7 @@ public class PatientInsertExtended extends JDialog {
                         jAffiliatedPatientTextField.getText().trim()
 				);
 				selectPatient.addSelectionListener(selectedPatient -> {
-					patient.setAffiliatedPatient(selectedPatient);
-					jAffiliatedPatientTextField.setText(selectedPatient.getName());
-					jAffiliatedPatientTextField.setEditable(false);
-					jAffiliatedPatientTextField.setBackground(
-							UIManager.getColor("TextField.inactiveBackground"));
+					setAffiliatedPatient(selectedPatient);
 				});
 				selectPatient.setVisible(true);
 			});

@@ -216,16 +216,13 @@ public class MedicalEdit extends JDialog {
 			dataPanel.add(getConditioningTextField());
 			dataPanel.add(dosingLabel);
 			dataPanel.add(getDosingTextField());
-			dataPanel.add(activeLabel);
-			dataPanel.add(getActiveField());
 			dataPanel.add(requiredLabel);
 			dataPanel.add(new JLabel(""));
-			SpringUtilities.makeCompactGrid(dataPanel, 11, 2, 5, 5, 5, 5);
 			if (!insert) {
 				dataPanel.add(activeLabel);
 				dataPanel.add(getActiveField());
 			}
-			SpringUtilities.makeCompactGrid(dataPanel, insert ? 9 : 10, 2, 5, 5, 5, 5);
+			SpringUtilities.makeCompactGrid(dataPanel, insert ? 10 : 11, 2, 5, 5, 5, 5);
 		}
 		return dataPanel;
 	}

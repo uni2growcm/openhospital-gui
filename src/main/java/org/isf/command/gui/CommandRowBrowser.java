@@ -503,8 +503,12 @@ public class CommandRowBrowser extends ModalJFrame implements CommandRowListener
 
 				LocalDateTime preparationDate = TimeTools.getNow().truncatedTo(ChronoUnit.MINUTES);
 				JTextField lotCodeTextField = new JTextField(15);
+				JTextField orderQtyTextField = new JTextField(10);
 				GoodDateChooser preparationDateChooser = new GoodDateChooser(preparationDate.toLocalDate());
 				GoodDateChooser expireDateChooser = new GoodDateChooser(preparationDate.toLocalDate());
+				if (commandRow.getOrderQty() != null) {
+					orderQtyTextField.setText(String.valueOf(commandRow.getOrderQty()));
+				}
 
 				if (!isNewLot) {
 					lotCodeTextField.setText(existingLot.getCode());
@@ -534,7 +538,7 @@ public class CommandRowBrowser extends ModalJFrame implements CommandRowListener
 					}
 				});
 
-				JPanel panel = new JPanel(new GridLayout(4, 2, 5, 5));
+				JPanel panel = new JPanel(new GridLayout(5, 2, 5, 5));
 				String lotNumberLabel = MessageBundle.getMessage("angal.medicalstock.multiplecharging.lotnumberabb") + ':';
 				panel.add(GeneralData.AUTOMATICLOT_IN
 						? new JLabel(lotNumberLabel)
@@ -546,6 +550,8 @@ public class CommandRowBrowser extends ModalJFrame implements CommandRowListener
 				panel.add(new JLabelRequired(
 						MessageBundle.getMessage("angal.medicalstock.multiplecharging.expiringdate") + ':'));
 				panel.add(expireDateChooser);
+				panel.add(new JLabel(MessageBundle.getMessage("angal.command.medicalorder.orderqty")));
+				panel.add(orderQtyTextField);
 				panel.add(new JLabel(MessageBundle.getMessage("angal.command.row.perrowsupplier.label")));
 				panel.add(rowSupplierCombo);
 
@@ -558,6 +564,18 @@ public class CommandRowBrowser extends ModalJFrame implements CommandRowListener
 					String lotCode = lotCodeTextField.getText().trim();
 					LocalDate prepDate = preparationDateChooser.getDate();
 					LocalDate expDate = expireDateChooser.getDate();
+
+					String orderQtyText = orderQtyTextField.getText().trim();
+					double orderQty;
+					try {
+						orderQty = Double.parseDouble(orderQtyText);
+						if (orderQty <= 0) {
+							throw new NumberFormatException();
+						}
+					} catch (NumberFormatException ex) {
+						MessageDialog.error(this, "angal.command.row.pleaseinsertavalidqty.msg");
+						return;
+					}
 
 					if (prepDate == null || expDate == null) {
 						MessageDialog.error(this, "angal.medicalstock.insertavalidpreparationdate.msg");
@@ -610,6 +628,7 @@ public class CommandRowBrowser extends ModalJFrame implements CommandRowListener
 						}
 
 						commandRow.setSupplier((Supplier) rowSupplierCombo.getSelectedItem());
+						commandRow.setOrderQty(orderQty);
 						commandBrowserManager.saveOrUpdateRow(commandRow);
 					} catch (OHServiceException ex) {
 						OHServiceExceptionUtil.showMessages(ex);

@@ -66,6 +66,7 @@ import org.isf.lab.model.LaboratoryForPrint;
 import org.isf.lab.model.LaboratoryRow;
 import org.isf.lab.model.LaboratoryStatus;
 import org.isf.lab.model.PatientAnalysisRow;
+import org.isf.menu.gui.MainMenu;
 import org.isf.menu.manager.Context;
 import org.isf.prescriber.gui.PrescriberEdit;
 import org.isf.prescriber.manager.PrescriberBrowserManager;
@@ -299,29 +300,31 @@ public class LabEditExtended extends ModalJFrame {
 			});
 			prescriberComboBox.setBounds(LABEL_WIDTH + 185, 70, 255, 20);
 
-			JButton addPrescriberButton = new JButton("+");
-			addPrescriberButton.setToolTipText(MessageBundle.getMessage("angal.prescriber.add.tooltip"));
-			addPrescriberButton.setBounds(LABEL_WIDTH + 445, 70, 30, 20);
-			addPrescriberButton.addActionListener(ae -> {
-				PrescriberEdit dialog = new PrescriberEdit(this, new Prescriber(), true);
-				dialog.setVisible(true);
-				if (dialog.isSaved() && dialog.getSavedPrescriber() != null) {
-					String name = dialog.getSavedPrescriber().getName();
-					boolean exists = false;
-					for (int i = 0; i < prescriberComboBox.getItemCount(); i++) {
-						if (name.equals(prescriberComboBox.getItemAt(i))) {
-							exists = true;
-							break;
+			if (MainMenu.checkUserGrants("prescriber")) {
+				JButton addPrescriberButton = new JButton("+");
+				addPrescriberButton.setToolTipText(MessageBundle.getMessage("angal.prescriber.add.tooltip"));
+				addPrescriberButton.setBounds(LABEL_WIDTH + 445, 70, 30, 20);
+				addPrescriberButton.addActionListener(ae -> {
+					PrescriberEdit dialog = new PrescriberEdit(this, new Prescriber(), true);
+					dialog.setVisible(true);
+					if (dialog.isSaved() && dialog.getSavedPrescriber() != null) {
+						String name = dialog.getSavedPrescriber().getName();
+						boolean exists = false;
+						for (int i = 0; i < prescriberComboBox.getItemCount(); i++) {
+							if (name.equals(prescriberComboBox.getItemAt(i))) {
+								exists = true;
+								break;
+							}
 						}
+						if (!exists) {
+							prescriberComboBox.addItem(name);
+						}
+						prescriberComboBox.setSelectedItem(name);
+						prescriberTextField.setText(name);
 					}
-					if (!exists) {
-						prescriberComboBox.addItem(name);
-					}
-					prescriberComboBox.setSelectedItem(name);
-					prescriberTextField.setText(name);
-				}
-			});
-
+				});
+				dataPanel.add(addPrescriberButton, null);
+			}
 			// patient (in or out) data
 			JLabel patientLabel = new JLabel(MessageBundle.getMessage("angal.common.searchpatient.txt"));
 			patientLabel.setBounds(LABEL_WIDTH + 20, 100, 120, 20);
@@ -340,7 +343,6 @@ public class LabEditExtended extends ModalJFrame {
 			dataPanel.add(prescriberLabel, null);
 			dataPanel.add(prescriberTextField, null);
 			dataPanel.add(prescriberComboBox, null);
-			dataPanel.add(addPrescriberButton, null);
 			dataPanel.add(patientLabel, null);
 			dataPanel.add(inPatientCheckBox, null);
 			dataPanel.add(jTextFieldPatient, null);
