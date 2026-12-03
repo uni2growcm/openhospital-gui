@@ -43,6 +43,9 @@
 	<parameter name="HEADER_BUNDLE" class="java.util.ResourceBundle" isForPrompting="false">
 		<defaultValueExpression><![CDATA[java.util.ResourceBundle.getBundle("ReportHeader", $P{REPORT_LOCALE} != null ? $P{REPORT_LOCALE} : java.util.Locale.getDefault())]]></defaultValueExpression>
 	</parameter>
+	<parameter name="SHOW_PAGE_NUMBER" class="java.lang.Boolean" isForPrompting="false">
+		<defaultValueExpression><![CDATA[true]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[SELECT MDSR_ID, MDSRT_DESC, MDSR_CODE, MDSR_DESC, MDSR_MIN_STOCK_QTI, LT_ID_A, LT_DUE_DATE, STOCK,
        COALESCE(VALUE / NULLIF(STOCK, 0), 0.0) AS AVG_COST,
@@ -523,7 +526,7 @@ ORDER BY $P!{sortBy}]]>
 	</columnFooter>
 	<pageFooter>
 		<band height="20" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$P{SHOW_PAGE_NUMBER}]]></printWhenExpression>
 			<line>
 				<reportElement key="footer_line" x="0" y="2" width="782" height="1" uuid="b901798b-c440-4bad-9d4e-4fb990ee0bbf"/>
 				<graphicElement>
