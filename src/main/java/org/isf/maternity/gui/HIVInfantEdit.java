@@ -35,6 +35,7 @@ import java.time.LocalDateTime;
 import java.time.Period;
 import java.util.EventListener;
 import java.util.EventObject;
+import java.util.Objects;
 import java.util.Optional;
 
 import javax.swing.*;
@@ -342,12 +343,21 @@ public class HIVInfantEdit extends JDialog implements SelectionListener, Patient
         SelectPatient sp = new SelectPatient(this, searchText, true, false);
         sp.addSelectionListener(selectedMother -> {
             if (selectedMother != null) {
+                if (isSamePatient(selectedPatient, selectedMother)) {
+                    MessageDialog.error(this, "angal.hiv.message.parent.same.as.infant");
+                    return;
+                }
                 HIVInfantEdit.this.selectedMother = selectedMother;
                 infant.setMother(selectedMother);
                 updateMotherDisplay();
             }
         });
         sp.setVisible(true);
+    }
+
+    private static boolean isSamePatient(Patient first, Patient second) {
+        return first != null && second != null
+                && (first == second || (first.getCode() != null && Objects.equals(first.getCode(), second.getCode())));
     }
 
     private JPanel getMainPanel() {
@@ -843,6 +853,13 @@ public class HIVInfantEdit extends JDialog implements SelectionListener, Patient
                 return;
             }
 
+            Patient patient = selectedPatient != null ? selectedPatient : infant.getPatient();
+            Patient parent = selectedMother != null ? selectedMother : infant.getMother();
+            if (isSamePatient(patient, parent)) {
+                MessageDialog.error(this, "angal.hiv.message.parent.same.as.infant");
+                return;
+            }
+
             LocalDateTime registrationDate = registrationDateField.getLocalDateTime();
             if (registrationDate == null) {
                 MessageDialog.error(this, "angal.common.pleaseinsertavaliddate.msg");
@@ -933,7 +950,7 @@ public class HIVInfantEdit extends JDialog implements SelectionListener, Patient
             }
 
         } catch (NumberFormatException ex) {
-            MessageDialog.error(this, "angal.common.pleaseentervalidnumbers.msg");
+            MessageDialog.error(this, "angal.common.pleaseinsertavalidnumber.msg");
         } catch (OHServiceException ex) {
             OHServiceExceptionUtil.showMessages(ex);
         }
@@ -942,6 +959,10 @@ public class HIVInfantEdit extends JDialog implements SelectionListener, Patient
     @Override
     public void patientSelected(Patient patient) {
         if (patient != null) {
+            if (isSamePatient(patient, selectedMother)) {
+                MessageDialog.error(this, "angal.hiv.message.parent.same.as.infant");
+                return;
+            }
             int ageInMonths = getAgeInMonths(patient);
             if (ageInMonths > GeneralData.HIV_INFANT_MAX_AGE_MONTHS) {
                 MessageDialog.error(this, MessageBundle.formatMessage("angal.hiv.message.age.constraint", GeneralData.HIV_INFANT_MAX_AGE_MONTHS));

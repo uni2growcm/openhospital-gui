@@ -78,8 +78,6 @@
      WHERE v.HVV_HVI_ID = hvi.HVI_ID
        AND v.HVV_ACTIVE = 1) AS visit_count,
 
-    hvi.HVI_ACTIVE AS active,
-
     h.HOS_NAME AS structure_name,
     h.HOS_CITY AS district_name,
     h.HOS_ADDR AS hos_address,
@@ -120,7 +118,6 @@ ORDER BY
 	<field name="feeding_type" class="java.lang.String"/>
 	<field name="birth_weight" class="java.lang.Double"/>
 	<field name="gestational_age" class="java.lang.Integer"/>
-	<field name="active" class="java.lang.Boolean"/>
 	<field name="structure_name" class="java.lang.String"/>
 	<field name="district_name" class="java.lang.String"/>
 	<field name="hos_address" class="java.lang.String"/>
@@ -128,12 +125,6 @@ ORDER BY
 	<field name="hos_email" class="java.lang.String"/>
 	<variable name="TOTAL_INFANTS" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$F{patient_code}]]></variableExpression>
-	</variable>
-	<variable name="TOTAL_ACTIVE" class="java.lang.Integer" calculation="Sum">
-		<variableExpression><![CDATA[$F{active} == true ? 1 : 0]]></variableExpression>
-	</variable>
-	<variable name="TOTAL_INACTIVE" class="java.lang.Integer" calculation="Sum">
-		<variableExpression><![CDATA[$F{active} == false ? 1 : 0]]></variableExpression>
 	</variable>
 	<variable name="TOTAL_VISITS" class="java.lang.Long" calculation="Sum">
 		<variableExpression><![CDATA[$F{visit_count}]]></variableExpression>
@@ -449,15 +440,7 @@ ORDER BY
 				<textFieldExpression><![CDATA[$R{summary_total_infants} + " " + java.util.Objects.toString($V{TOTAL_INFANTS}, "0")]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="220" y="35" width="180" height="15" uuid="2f6f3680-0fc0-4825-b7d8-081a41aac5b5"/>
-				<textFieldExpression><![CDATA[$R{summary_active} + " " + java.util.Objects.toString($V{TOTAL_ACTIVE}, "0")]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="420" y="35" width="180" height="15" uuid="0eb58d3d-1158-4b5b-a102-663bb345506b"/>
-				<textFieldExpression><![CDATA[$R{summary_inactive} + " " + java.util.Objects.toString($V{TOTAL_INACTIVE}, "0")]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="620" y="35" width="200" height="15" uuid="201c8c75-bbc0-4e13-a7d1-d9a8a9b41346"/>
+				<reportElement x="220" y="35" width="200" height="15" uuid="201c8c75-bbc0-4e13-a7d1-d9a8a9b41346"/>
 				<textFieldExpression><![CDATA[$R{summary_total_visits} + " " + java.util.Objects.toString($V{TOTAL_VISITS}, "0")]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">

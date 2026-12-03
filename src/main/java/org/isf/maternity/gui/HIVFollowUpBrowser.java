@@ -48,7 +48,7 @@ import org.isf.hiv.model.HIVInfant;
 import org.isf.hiv.model.HIVInfant.FeedingType;
 import org.isf.hiv.model.HIVInfant.HIVInfantStatus;
 import org.isf.hiv.model.HIVVisit;
-import org.isf.lab.gui.LabBrowser;
+import org.isf.lab.gui.LabNew;
 import org.isf.menu.gui.MainMenu;
 import org.isf.menu.manager.Context;
 import org.isf.patient.gui.SelectPatient.SelectionListener;
@@ -657,7 +657,18 @@ public class HIVFollowUpBrowser extends JFrame implements SelectionListener {
 
     private JButton getJLabButton() {
         JButton button = new JButton(MessageBundle.getMessage("angal.common.laboratory.txt"));
-        button.addActionListener(e -> new LabBrowser());
+        button.addActionListener(e -> {
+            if (selectedInfant == null) {
+                MessageDialog.error(this, "angal.hiv.message.select.infant");
+                return;
+            }
+            Patient patient = selectedInfant.getPatient();
+            if (patient == null) {
+                MessageDialog.error(this, "angal.hiv.message.no.patient.associated");
+                return;
+            }
+            new LabNew(this, patient);
+        });
         return button;
     }
 
