@@ -176,8 +176,8 @@ order by DCL_DESC, DIS_DESC]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$R{Disease.Type}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement key="staticText-7" x="470" y="0" width="65" height="15" uuid="ff8a7ece-18d6-45a6-afda-3db3f4814741"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement key="staticText-7" x="455" y="0" width="80" height="15" uuid="ff8a7ece-18d6-45a6-afda-3db3f4814741"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -189,8 +189,8 @@ order by DCL_DESC, DIS_DESC]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$R{In.Patient}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement key="staticText-8" x="405" y="0" width="65" height="15" uuid="3538e393-50ab-4346-be65-f9cfab1ad89d"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement key="staticText-8" x="360" y="0" width="95" height="15" uuid="3538e393-50ab-4346-be65-f9cfab1ad89d"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -207,7 +207,7 @@ order by DCL_DESC, DIS_DESC]]>
 	<detail>
 		<band height="13" splitType="Prevent">
 			<textField isBlankWhenNull="true">
-				<reportElement key="textField" x="6" y="0" width="389" height="11" uuid="6b9188ab-3640-4732-8c03-95c00f3f1c3a"/>
+				<reportElement key="textField" x="6" y="0" width="350" height="11" uuid="6b9188ab-3640-4732-8c03-95c00f3f1c3a"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -220,7 +220,7 @@ order by DCL_DESC, DIS_DESC]]>
 				<textFieldExpression><![CDATA[$F{DIS_DESC}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement key="textField" x="470" y="0" width="65" height="11" uuid="d4bef8d9-3f16-4a89-aa53-0ba42eb72593"/>
+				<reportElement key="textField" x="455" y="0" width="80" height="11" uuid="d4bef8d9-3f16-4a89-aa53-0ba42eb72593"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -230,10 +230,10 @@ order by DCL_DESC, DIS_DESC]]>
 				<textElement textAlignment="Center">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{IPD}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{IPD} != null && !$F{IPD}.isEmpty() ? $R{IPD} : ""]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement key="textField" x="405" y="0" width="65" height="11" uuid="9ec8ba67-3ca3-4fba-8c09-e407b8a44022"/>
+				<reportElement key="textField" x="360" y="0" width="95" height="11" uuid="9ec8ba67-3ca3-4fba-8c09-e407b8a44022"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -243,7 +243,7 @@ order by DCL_DESC, DIS_DESC]]>
 				<textElement textAlignment="Center">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{OPD}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{OPD} != null && !$F{OPD}.isEmpty() ? $R{OPD} : ""]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
