@@ -309,9 +309,9 @@ WHERE BLL_ID = $P{billID}]]>
 				<textElement textAlignment="Right">
 					<font fontName="DejaVu Sans" size="18"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{BLL_STATUS}.equals( "D" ) ? "DELETED"  
-	: $F{BLL_STATUS}.equals( "O" ) ? "PENDING"
-	: $F{BLL_STATUS}.equals( "C" ) ? "CLOSED" : null]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{BLL_STATUS}.equals( "D" ) ? $R{Status.Deleted}
+	: $F{BLL_STATUS}.equals( "O" ) ? $R{Status.Pending}
+	: $F{BLL_STATUS}.equals( "C" ) ? $R{Status.Closed} : null]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>
