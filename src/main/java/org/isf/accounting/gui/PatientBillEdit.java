@@ -2443,7 +2443,7 @@ public class PatientBillEdit extends JDialog implements SelectionListener, BillI
     }
 
     private void setJButtonPrintBill() {
-        if (insert) {
+        if (insert && jButtonPrintBill != null) {
             jButtonPrintBill.setEnabled(false);
         }
     }
