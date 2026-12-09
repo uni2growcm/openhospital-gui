@@ -504,14 +504,14 @@ new SimpleDateFormat("(dd/MM/yy)").format($F{BLL_DATE}))]]></textFieldExpression
 	<summary>
 		<band height="155" splitType="Prevent">
 			<textField pattern="#,##0.00">
-				<reportElement key="textField-11" x="418" y="80" width="117" height="25" uuid="d0a2b647-da42-4b4d-b4af-eaae78408b1f"/>
+				<reportElement key="textField-11" x="375" y="80" width="160" height="25" uuid="d0a2b647-da42-4b4d-b4af-eaae78408b1f"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{TOTAL_RECEIVABLE} != null ? $V{TOTAL_RECEIVABLE} : 0d]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement key="staticText-7" x="0" y="36" width="117" height="25" uuid="d10e994a-5c66-4b34-9716-0ed6a14143ac"/>
+				<reportElement key="staticText-7" x="0" y="36" width="160" height="25" uuid="d10e994a-5c66-4b34-9716-0ed6a14143ac"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -524,21 +524,21 @@ new SimpleDateFormat("(dd/MM/yy)").format($F{BLL_DATE}))]]></textFieldExpression
 				<textFieldExpression><![CDATA[$R{Total.Billed}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.00">
-				<reportElement key="textField-28" x="0" y="80" width="117" height="25" uuid="26fd5dfd-50a7-4547-9123-ed1a0a1cef41"/>
+				<reportElement key="textField-28" x="0" y="80" width="160" height="25" uuid="26fd5dfd-50a7-4547-9123-ed1a0a1cef41"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{TOTAL_BILLED} != null ? $V{TOTAL_BILLED} : 0d]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.00">
-				<reportElement key="textField-30" x="209" y="80" width="117" height="25" uuid="2e00dfb1-89a8-41d1-8b3d-82ca4a511c89"/>
+				<reportElement key="textField-30" x="188" y="80" width="160" height="25" uuid="2e00dfb1-89a8-41d1-8b3d-82ca4a511c89"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="DejaVu Sans" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{TOTAL_INCOME} != null ? $V{TOTAL_INCOME} : 0d]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement key="staticText-18" x="209" y="36" width="117" height="25" uuid="b408ce55-8236-4acc-b4f6-65b85ed5a8e8"/>
+				<reportElement key="staticText-18" x="188" y="36" width="160" height="25" uuid="b408ce55-8236-4acc-b4f6-65b85ed5a8e8"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -551,7 +551,7 @@ new SimpleDateFormat("(dd/MM/yy)").format($F{BLL_DATE}))]]></textFieldExpression
 				<textFieldExpression><![CDATA[$R{Total.Income}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement key="staticText-19" x="418" y="36" width="117" height="25" uuid="fab94fd1-3944-4b55-abca-8f59fd831b67"/>
+				<reportElement key="staticText-19" x="375" y="36" width="160" height="25" uuid="fab94fd1-3944-4b55-abca-8f59fd831b67"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -563,22 +563,22 @@ new SimpleDateFormat("(dd/MM/yy)").format($F{BLL_DATE}))]]></textFieldExpression
 				</textElement>
 				<textFieldExpression><![CDATA[$R{Receivables}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement key="staticText-23" x="0" y="61" width="140" height="19" uuid="4866c23d-c692-4a18-9cba-4d593db5d6fe"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement key="staticText-23" x="0" y="61" width="160" height="19" uuid="4866c23d-c692-4a18-9cba-4d593db5d6fe"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font fontName="DejaVu Sans" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$R{Accrued.In.Period}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement key="staticText-24" x="193" y="60" width="149" height="19" uuid="45f6c84c-11eb-4649-8556-a3a67b836cda"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement key="staticText-24" x="188" y="61" width="160" height="19" uuid="45f6c84c-11eb-4649-8556-a3a67b836cda"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font fontName="DejaVu Sans" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$R{Accrued.In.Period}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement key="staticText-25" x="400" y="61" width="135" height="19" uuid="4b6708a8-bf3c-42c7-b77e-c8df960177d5"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement key="staticText-25" x="375" y="61" width="160" height="19" uuid="4b6708a8-bf3c-42c7-b77e-c8df960177d5"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font fontName="DejaVu Sans" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
 				</textElement>

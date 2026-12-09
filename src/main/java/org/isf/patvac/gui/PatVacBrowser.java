@@ -466,6 +466,9 @@ public class PatVacBrowser extends ModalJFrame {
 	 * Launches the statistical vaccination report in PDF.
 	 */
 	private void launchReport() {
+		if (!validateAndSyncAgeFields()) {
+			return;
+		}
 		String vaccineTypeCode = null;
 		String vaccineCode = null;
 
